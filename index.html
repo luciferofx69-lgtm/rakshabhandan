@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raksha Bandhan</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffe5b4, #ffd4f0);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+    .gift-box {
+        width: 200px;
+        height: 200px;
+        background: url('https://i.pinimg.com/originals/ab/56/72/ab567279f236ed5120363ef87c15397d.gif') no-repeat center/cover;
+        cursor: pointer;
+        transition: transform 0.6s ease-in-out;
+    }
+    .gift-box:hover {
+        transform: scale(1.15) rotate(5deg);
+    }
+    .image-box {
+        display: none;
+        margin-top: 20px;
+        animation: fadeZoom 1.5s ease forwards;
+    }
+    .image-box img {
+        max-width: 500px;
+        width: 90%;
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+        transform: scale(0.8);
+        opacity: 0;
+        animation: imageAppear 1.2s ease forwards;
+    }
+    @keyframes fadeZoom {
+        from {opacity: 0; transform: scale(0.8);}
+        to {opacity: 1; transform: scale(1);}
+    }
+    @keyframes imageAppear {
+        0% {opacity: 0; transform: scale(0.8) rotate(-5deg);}
+        60% {opacity: 1; transform: scale(1.05) rotate(3deg);}
+        100% {opacity: 1; transform: scale(1) rotate(0);}
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="gift-box" id="giftBox"></div>
+    <div class="image-box" id="imageBox">
+        <img src="https://media.discordapp.net/attachments/1367508661907230752/1403630182216110091/WhatsApp_Image_2025-08-07_at_16.16.24_e2a6e822.jpg?ex=68983ff9&is=6896ee79&hm=454d69258e800aecab65db1d7945e62ed8fc0f1b14e1996d78b287418c40300d&=&format=webp&width=650&height=975" alt="Happy Rakhi">
+    </div>
+    <audio id="rakhiSong">
+        <source src="https://cdn.discordapp.com/attachments/1367508661907230752/1403631695533707344/videoplayback.m4a?ex=68984162&is=6896efe2&hm=1b1d30749329b653aa2504d3159b63ac87efdb5880673b0df28921f4aaab6a0a&" type="audio/mp3">
+    </audio>
+</div>
+
+<script>
+document.getElementById('giftBox').addEventListener('click', function() {
+    // Shrink gift box
+    this.style.transform = "scale(0) rotate(720deg)";
+    setTimeout(() => {
+        document.getElementById('giftBox').style.display = "none";
+        document.getElementById('imageBox').style.display = "block";
+        document.getElementById('rakhiSong').play();
+    }, 600);
+});
+</script>
+
+</body>
+</html>
